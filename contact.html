@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us - BusGo</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+</head>
+<body>
+<div id="pageLoader"><div class="loader-bus">📞</div><div class="loader-text">BusGo</div><div class="loader-dots"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div></div>
+<div id="toastContainer" class="toast-container"></div>
+<nav class="navbar navbar-expand-lg busgo-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><div class="brand-logo"><i class="fas fa-bus"></i></div><span class="brand-name">BusGo</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link-custom" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link-custom" href="buses.html">Search Buses</a></li>
+        <li class="nav-item"><a class="nav-link-custom" href="bookings.html">My Bookings</a></li>
+        <li class="nav-item"><a class="nav-link-custom" href="offers.html">Offers</a></li>
+        <li class="nav-item"><a class="nav-link-custom active" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex gap-2">
+        <div id="navLoginBtn"><a href="login.html" class="btn-nav-login nav-link-custom">Login</a></div>
+        <div id="navSignupBtn"><a href="signup.html" class="btn-nav-signup nav-link-custom">Sign Up</a></div>
+        <div id="navUserMenu" style="display:none"><div class="dropdown"><button class="btn-nav-login nav-link-custom dropdown-toggle" data-bs-toggle="dropdown"><i class="fas fa-user-circle me-1"></i><span id="navUserName"></span></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="profile.html">Profile</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item text-danger" href="#" data-action="logout">Logout</a></li></ul></div></div>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="page-header">
+  <div class="container">
+    <h1><i class="fas fa-headset me-2"></i>Contact & Support</h1>
+    <div class="breadcrumb-custom"><a href="index.html">Home</a><i class="fas fa-chevron-right" style="font-size:10px"></i><span>Contact</span></div>
+  </div>
+</div>
+<div class="container" style="padding:48px 0 80px">
+  <div class="row g-5">
+    <!-- Contact Info -->
+    <div class="col-lg-4">
+      <h3 style="font-weight:800;margin-bottom:24px">Get in Touch</h3>
+      <p class="text-muted mb-4">Have questions or need help? Our support team is available 24/7.</p>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;gap:16px;align-items:flex-start">
+          <div style="width:48px;height:48px;background:#dbeafe;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;min-width:48px"><i class="fas fa-phone" style="color:var(--primary)"></i></div>
+          <div><div style="font-weight:700;color:var(--dark);margin-bottom:2px">Phone Support</div><div style="color:var(--gray);font-size:14px">1800-BUS-GOGO (Toll Free)</div><div style="color:var(--gray);font-size:13px">Mon-Sat: 8AM - 10PM</div></div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start">
+          <div style="width:48px;height:48px;background:#d1fae5;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;min-width:48px"><i class="fas fa-envelope" style="color:var(--success)"></i></div>
+          <div><div style="font-weight:700;color:var(--dark);margin-bottom:2px">Email Support</div><div style="color:var(--gray);font-size:14px">support@busgo.com</div><div style="color:var(--gray);font-size:13px">Response within 24 hours</div></div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start">
+          <div style="width:48px;height:48px;background:#ffedd5;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;min-width:48px"><i class="fas fa-map-marker-alt" style="color:var(--secondary)"></i></div>
+          <div><div style="font-weight:700;color:var(--dark);margin-bottom:2px">Head Office</div><div style="color:var(--gray);font-size:14px">BusGo Technologies Pvt. Ltd.</div><div style="color:var(--gray);font-size:13px">Chennai, Tamil Nadu - 600001</div></div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start">
+          <div style="width:48px;height:48px;background:#ede9fe;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;min-width:48px"><i class="fab fa-whatsapp" style="color:#7c3aed"></i></div>
+          <div><div style="font-weight:700;color:var(--dark);margin-bottom:2px">WhatsApp</div><div style="color:var(--gray);font-size:14px">+91 98765 43210</div><div style="color:var(--gray);font-size:13px">Chat anytime</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Contact Form -->
+    <div class="col-lg-8">
+      <div class="form-card">
+        <h4 class="form-title">Send us a Message</h4>
+        <p class="form-subtitle">Fill out the form below and we'll get back to you as soon as possible</p>
+        <form id="contactForm">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="input-group-custom">
+                <label>Full Name *</label>
+                <input type="text" id="contactName" class="input-custom" placeholder="Your full name"/>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="input-group-custom">
+                <label>Email Address *</label>
+                <input type="email" id="contactEmail" class="input-custom" placeholder="your@email.com"/>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="input-group-custom">
+                <label>Subject *</label>
+                <select id="contactSubject" class="input-custom">
+                  <option value="">Select a topic</option>
+                  <option>Booking Issue</option>
+                  <option>Cancellation & Refund</option>
+                  <option>Ticket Not Received</option>
+                  <option>Payment Problem</option>
+                  <option>Bus Delay/Complaint</option>
+                  <option>Account Problem</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="input-group-custom">
+                <label>Message *</label>
+                <textarea id="contactMessage" class="input-custom" rows="5" placeholder="Describe your issue or question in detail..." style="resize:vertical"></textarea>
+              </div>
+            </div>
+          </div>
+          <button type="submit" id="submitContactBtn" class="btn-primary-custom mt-3" style="padding:13px 32px">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="busgo-footer"><div class="container"><div class="footer-bottom"><div>© 2024 BusGo Technologies</div></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/offer.js"></script>
+</body>
+</html>

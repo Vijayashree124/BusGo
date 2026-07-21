@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BusGo - Book Bus Tickets Online | Safe, Fast & Affordable</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div id="pageLoader">
+  <div class="loader-bus">🚌</div>
+  <div class="loader-text">BusGo</div>
+  <div class="loader-dots">
+    <div class="loader-dot"></div>
+    <div class="loader-dot"></div>
+    <div class="loader-dot"></div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg busgo-navbar" id="mainNavbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <div class="brand-logo"><i class="fas fa-bus"></i></div>
+      <span class="brand-name">BusGo</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link-custom active" href="index.html"><i class="fas fa-home me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link-custom" href="buses.html"><i class="fas fa-search me-1"></i>Search Buses</a></li>
+        <li class="nav-item"><a class="nav-link-custom" href="bookings.html"><i class="fas fa-ticket-alt me-1"></i>My Bookings</a></li>
+        <li class="nav-item"><a class="nav-link-custom" href="offers.html"><i class="fas fa-tag me-1"></i>Offers</a></li>
+        <li class="nav-item"><a class="nav-link-custom" href="contact.html"><i class="fas fa-headset me-1"></i>Contact</a></li>
+      </ul>
+      <div class="d-flex gap-2 align-items-center">
+        <button id="themeBtn" class="topbar-action-btn" title="Toggle Theme"><i class="fas fa-moon" id="themeIcon"></i></button>
+        <div id="navLoginBtn">
+          <a href="login.html" class="btn-nav-login nav-link-custom">Login</a>
+        </div>
+        <div id="navSignupBtn">
+          <a href="signup.html" class="btn-nav-signup nav-link-custom">Sign Up</a>
+        </div>
+        <div id="navUserMenu" style="display:none">
+          <div class="dropdown">
+            <button class="btn-nav-login nav-link-custom dropdown-toggle" data-bs-toggle="dropdown">
+              <i class="fas fa-user-circle me-1"></i><span id="navUserName"></span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+              <li><a class="dropdown-item" href="bookings.html"><i class="fas fa-ticket-alt me-2"></i>My Bookings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="#" data-action="logout"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+  <div class="hero-bg-overlay"></div>
+  <div class="hero-particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="hero-content">
+          <span class="hero-badge"><i class="fas fa-star"></i> India's Most Trusted Bus Booking</span>
+          <h1 class="hero-title">
+            Your Journey<br>
+            Starts with<br>
+            <span class="highlight">BusGo 🚌</span>
+          </h1>
+          <p class="hero-subtitle">Book bus tickets instantly across 500+ routes. Safe, comfortable, and always on time.</p>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="number">10K+</div>
+              <div class="label">Happy Travelers</div>
+            </div>
+            <div class="hero-stat">
+              <div class="number">500+</div>
+              <div class="label">Routes</div>
+            </div>
+            <div class="hero-stat">
+              <div class="number">200+</div>
+              <div class="label">Buses</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="search-card">
+          <h3 class="search-card-title"><i class="fas fa-bus text-primary me-2"></i>Book Your Bus Ticket</h3>
+          <div class="search-tabs">
+            <button class="search-tab active"><i class="fas fa-arrow-right me-1"></i>One Way</button>
+            <button class="search-tab"><i class="fas fa-exchange-alt me-1"></i>Round Trip</button>
+          </div>
+          <form id="busSearchForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-group-custom" style="position:relative">
+                  <label>FROM CITY</label>
+                  <div style="position:relative">
+                    <i class="fas fa-map-marker-alt form-icon"></i>
+                    <input type="text" id="fromCity" class="form-control-custom" placeholder="Departure City" autocomplete="off"/>
+                    <div id="fromSuggestions" class="suggestions-dropdown" style="position:absolute;top:100%;left:0;right:0;background:white;border:2px solid var(--border);border-top:none;border-radius:0 0 12px 12px;z-index:1000;display:none;max-height:200px;overflow-y:auto;box-shadow:var(--shadow)">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group-custom" style="position:relative">
+                  <label>TO CITY</label>
+                  <div style="position:relative">
+                    <i class="fas fa-map-marker form-icon"></i>
+                    <input type="text" id="toCity" class="form-control-custom" placeholder="Destination City" autocomplete="off"/>
+                    <div id="toSuggestions" class="suggestions-dropdown" style="position:absolute;top:100%;left:0;right:0;background:white;border:2px solid var(--border);border-top:none;border-radius:0 0 12px 12px;z-index:1000;display:none;max-height:200px;overflow-y:auto;box-shadow:var(--shadow)">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="text-align:center;margin:-8px 0">
+              <button type="button" id="swapCitiesBtn" style="background:var(--lighter);border:2px solid var(--border);width:36px;height:36px;border-radius:50%;cursor:pointer;transition:var(--transition);">
+                <i class="fas fa-exchange-alt" style="transform:rotate(90deg);color:var(--primary)"></i>
+              </button>
+            </div>
+            <div class="row g-3 mt-1">
+              <div class="col-md-6">
+                <div class="form-group-custom">
+                  <label>JOURNEY DATE</label>
+                  <div style="position:relative">
+                    <i class="fas fa-calendar form-icon"></i>
+                    <input type="date" id="journeyDate" class="form-control-custom"/>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group-custom">
+                  <label>RETURN DATE (OPTIONAL)</label>
+                  <div style="position:relative">
+                    <i class="fas fa-calendar-check form-icon"></i>
+                    <input type="date" id="returnDate" class="form-control-custom"/>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn-search">
+              <i class="fas fa-search"></i> Search Buses
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR ROUTES -->
+<section class="routes-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-eyebrow">Trending Destinations</span>
+      <h2 class="section-title">Popular Routes</h2>
+      <p class="section-subtitle">Explore the most travelled routes with guaranteed seat availability</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <a class="route-card" href="buses.html?source=Chennai&destination=Bangalore&date=2024-12-25">
+          <div class="route-cities"><span class="route-city">Chennai</span><span class="route-arrow">→</span><span class="route-city">Bangalore</span></div>
+          <div class="route-meta"><span><i class="fas fa-clock"></i> 5-6 hrs</span><span><i class="fas fa-bus"></i> 20+ buses</span></div>
+          <div class="route-price">₹350 <small>onwards</small></div>
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <a class="route-card" href="buses.html?source=Mumbai&destination=Pune&date=2024-12-25">
+          <div class="route-cities"><span class="route-city">Mumbai</span><span class="route-arrow">→</span><span class="route-city">Pune</span></div>
+          <div class="route-meta"><span><i class="fas fa-clock"></i> 3-4 hrs</span><span><i class="fas fa-bus"></i> 35+ buses</span></div>
+          <div class="route-price">₹250 <small>onwards</small></div>
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <a class="route-card" href="buses.html?source=Delhi&destination=Jaipur&date=2024-12-25">
+          <div class="route-cities"><span class="route-city">Delhi</span><span class="route-arrow">→</span><span class="route-city">Jaipur</span></div>
+          <div class="route-meta"><span><i class="fas fa-clock"></i> 4-5 hrs</span><span><i class="fas fa-bus"></i> 28+ buses</span></div>
+          <div class="route-price">₹400 <small>onwards</small></div>
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <a class="route-card" href="buses.html?source=Hyderabad&destination=Vijayawada&date=2024-12-25">
+          <div class="route-cities"><span class="route-city">Hyderabad</span><span class="route-arrow">→</span><span class="route-city">Vijayawada</span></div>
+          <div class="route-meta"><span><i class="fas fa-clock"></i> 5-6 hrs</span><span><i class="fas fa-bus"></i> 15+ buses</span></div>
+          <div class="route-price">₹320 <small>onwards</small></div>
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <a class="route-card" href="buses.html?source=Bangalore&destination=Hyderabad&date=2024-12-25">
+          <div class="route-cities"><span class="route-city">Bangalore</span><span class="route-arrow">→</span><span class="route-city">Hyderabad</span></div>
+          <div class="route-meta"><span><i class="fas fa-clock"></i> 10-11 hrs</span><span><i class="fas fa-bus"></i> 40+ buses</span></div>
+          <div class="route-price">₹600 <small>onwards</small></div>
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <a class="route-card" href="buses.html?source=Coimbatore&destination=Chennai&date=2024-12-25">
+          <div class="route-cities"><span class="route-city">Coimbatore</span><span class="route-arrow">→</span><span class="route-city">Chennai</span></div>
+          <div class="route-meta"><span><i class="fas fa-clock"></i> 7-8 hrs</span><span><i class="fas fa-bus"></i> 25+ buses</span></div>
+          <div class="route-price">₹450 <small>onwards</small></div>
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <a class="route-card" href="buses.html?source=Kochi&destination=Bangalore&date=2024-12-25">
+          <div class="route-cities"><span class="route-city">Kochi</span><span class="route-arrow">→</span><span class="route-city">Bangalore</span></div>
+          <div class="route-meta"><span><i class="fas fa-clock"></i> 9-10 hrs</span><span><i class="fas fa-bus"></i> 18+ buses</span></div>
+          <div class="route-price">₹700 <small>onwards</small></div>
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <a class="route-card" href="buses.html?source=Pune&destination=Goa&date=2024-12-25">
+          <div class="route-cities"><span class="route-city">Pune</span><span class="route-arrow">→</span><span class="route-city">Goa</span></div>
+          <div class="route-meta"><span><i class="fas fa-clock"></i> 8-9 hrs</span><span><i class="fas fa-bus"></i> 22+ buses</span></div>
+          <div class="route-price">₹550 <small>onwards</small></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS SECTION -->
+<section class="offers-section" id="offersHomeSection">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-eyebrow">Save More</span>
+      <h2 class="section-title">Exclusive Offers & Deals</h2>
+      <p class="section-subtitle">Use these promo codes to get flat discounts on your next journey</p>
+    </div>
+    <div id="homeOffersList">
+      <div class="text-center py-4"><div class="spinner-border text-primary"></div></div>
+    </div>
+    <div class="text-center mt-4">
+      <a href="offers.html" class="btn-outline-custom"><i class="fas fa-tag me-2"></i>View All Offers</a>
+    </div>
+  </div>
+</section>
+
+<!-- BUS CATEGORIES -->
+<section class="categories-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-eyebrow">Travel in Style</span>
+      <h2 class="section-title">Bus Categories</h2>
+      <p class="section-subtitle">Choose the type of bus that suits your comfort and budget</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="category-card" onclick="searchByType('AC')">
+          <span class="category-icon">❄️</span>
+          <div class="category-name">AC Seater</div>
+          <div class="category-desc">Comfortable AC seats</div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="category-card" onclick="searchByType('SLEEPER')">
+          <span class="category-icon">🛌</span>
+          <div class="category-name">AC Sleeper</div>
+          <div class="category-desc">Sleep through your journey</div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="category-card" onclick="searchByType('NON_AC')">
+          <span class="category-icon">💺</span>
+          <div class="category-name">Non-AC Seater</div>
+          <div class="category-desc">Budget-friendly seats</div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="category-card" onclick="searchByType('SLEEPER')">
+          <span class="category-icon">🚌</span>
+          <div class="category-name">Non-AC Sleeper</div>
+          <div class="category-desc">Overnight comfort</div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="category-card" onclick="searchByType('SEMI_SLEEPER')">
+          <span class="category-icon">⚡</span>
+          <div class="category-name">Volvo AC</div>
+          <div class="category-desc">Premium Volvo buses</div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="category-card" onclick="window.location.href='buses.html'">
+          <span class="category-icon">🎯</span>
+          <div class="category-name">All Buses</div>
+          <div class="category-desc">See all available buses</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY BUSGO -->
+<section class="why-section">
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <span class="section-eyebrow">Why Us</span>
+        <h2 class="section-title" style="color:white">Why Millions Choose BusGo</h2>
+        <p style="color:rgba(255,255,255,0.6);font-size:16px;margin-bottom:32px">We're committed to making your bus journey as smooth and enjoyable as possible</p>
+        <a href="signup.html" class="btn-secondary-custom"><i class="fas fa-rocket"></i> Get Started Free</a>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="feature-item">
+              <div class="feature-icon-wrap"><i class="fas fa-bolt"></i></div>
+              <div class="feature-text"><h5>Instant Booking</h5><p>Book your seat in under 60 seconds with our streamlined checkout</p></div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="feature-item">
+              <div class="feature-icon-wrap"><i class="fas fa-shield-alt"></i></div>
+              <div class="feature-text"><h5>100% Secure</h5><p>All transactions are encrypted and your data stays safe with us</p></div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="feature-item">
+              <div class="feature-icon-wrap"><i class="fas fa-ticket-alt"></i></div>
+              <div class="feature-text"><h5>E-Ticket & PDF</h5><p>Get instant e-tickets with QR code, delivered to your email</p></div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="feature-item">
+              <div class="feature-icon-wrap"><i class="fas fa-undo"></i></div>
+              <div class="feature-text"><h5>Easy Cancellation</h5><p>Cancel your ticket anytime and get a hassle-free refund</p></div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="feature-item">
+              <div class="feature-icon-wrap"><i class="fas fa-headset"></i></div>
+              <div class="feature-text"><h5>24/7 Support</h5><p>Our support team is always here to help you travel smoothly</p></div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="feature-item">
+              <div class="feature-icon-wrap"><i class="fas fa-tag"></i></div>
+              <div class="feature-text"><h5>Best Prices</h5><p>Compare fares and get the best deals on every route</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-eyebrow">Reviews</span>
+      <h2 class="section-title">What Our Passengers Say</h2>
+      <p class="section-subtitle">Real experiences from real travelers who chose BusGo</p>
+    </div>
+    <div class="row g-4" id="homeReviews">
+      <div class="col-lg-4 col-md-6">
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">"BusGo made my Chennai to Bangalore journey so smooth. The e-ticket was delivered instantly and the bus was right on time!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">R</div>
+            <div><div class="author-name">Ramesh Kumar</div><div class="author-trip">Chennai → Bangalore</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">"The seat selection feature is amazing! I could choose my preferred window seat and the PDF ticket had all details clearly."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">P</div>
+            <div><div class="author-name">Priya Sharma</div><div class="author-trip">Mumbai → Pune</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">"Cancelled my ticket due to an emergency — got a full refund within 3 days. BusGo's support team was incredibly helpful!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">A</div>
+            <div><div class="author-name">Arjun Patel</div><div class="author-trip">Delhi → Jaipur</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5">
+      <a href="reviews.html" class="btn-outline-custom"><i class="fas fa-star me-2"></i>Read More Reviews</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="busgo-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand">Bus<span>Go</span> 🚌</div>
+        <p class="footer-desc">India's most trusted online bus ticket booking platform. Connecting 500+ destinations with comfort and reliability.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="buses.html">Search Buses</a></li>
+          <li><a href="bookings.html">My Bookings</a></li>
+          <li><a href="offers.html">Offers</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <div class="footer-heading">Support</div>
+        <ul class="footer-links">
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Cancellation Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-heading">Popular Routes</div>
+        <ul class="footer-links">
+          <li><a href="buses.html?source=Chennai&destination=Bangalore">Chennai → Bangalore</a></li>
+          <li><a href="buses.html?source=Mumbai&destination=Pune">Mumbai → Pune</a></li>
+          <li><a href="buses.html?source=Delhi&destination=Jaipur">Delhi → Jaipur</a></li>
+          <li><a href="buses.html?source=Hyderabad&destination=Bangalore">Hyderabad → Bangalore</a></li>
+          <li><a href="buses.html?source=Kochi&destination=Bangalore">Kochi → Bangalore</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <div>© 2024 BusGo Technologies Pvt. Ltd. All rights reserved.</div>
+      <div>Made with ❤️ in India</div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/bus.js"></script>
+<script src="js/offer.js"></script>
+<script>
+// Load home page offers
+async function loadHomeOffers() {
+  try {
+    const data = await apiFetch('/offers');
+    const el = document.getElementById('homeOffersList');
+    if (data.success && data.data && data.data.length > 0) {
+      const offers = data.data.slice(0, 3);
+      el.innerHTML = `<div class="row g-4">${offers.map(o => `
+        <div class="col-lg-4 col-md-6">
+          <div class="offer-card">
+            <div class="offer-header">
+              <div class="offer-code">${o.offerCode}</div>
+              <div class="offer-discount">${o.discountPercentage}% OFF</div>
+            </div>
+            <div class="offer-body">
+              <div class="offer-title">${o.offerTitle}</div>
+              <div class="offer-validity"><i class="fas fa-calendar-alt me-1 text-primary"></i>Valid till ${new Date(o.validTill).toLocaleDateString('en-IN')}</div>
+              <button class="btn-outline-custom w-100 mt-3" onclick="navigator.clipboard.writeText('${o.offerCode}').then(()=>showToast('Code copied!','success'))" style="padding:10px;font-size:13px">
+                <i class="fas fa-copy"></i> Copy Code
+              </button>
+            </div>
+          </div>
+        </div>`).join('')}</div>`;
+    } else {
+      el.innerHTML = `<div class="text-center text-muted py-4">No active offers right now. Check back soon!</div>`;
+    }
+  } catch (e) {
+    document.getElementById('homeOffersList').innerHTML = '<div class="text-center text-muted py-4">Offers loading failed</div>';
+  }
+}
+
+function searchByType(type) {
+  window.location.href = `buses.html?busType=${type}`;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadHomeOffers();
+  // Search tabs
+  document.querySelectorAll('.search-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.search-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+  // Suggestions style
+  document.querySelectorAll('.suggestions-dropdown').forEach(dd => {
+    dd.style.cssText += '; border-top:none; box-shadow: 0 8px 24px rgba(0,0,0,0.1);';
+  });
+});
+
+// Add suggestion item styles
+const style = document.createElement('style');
+style.textContent = `.suggestion-item{padding:10px 16px;cursor:pointer;font-size:14px;color:var(--gray-dark);display:flex;align-items:center;gap:10px;transition:background 0.2s}.suggestion-item:hover{background:var(--lighter);color:var(--primary)}.suggestion-item i{color:var(--primary);font-size:12px}`;
+document.head.appendChild(style);
+</script>
+</body>
+</html>

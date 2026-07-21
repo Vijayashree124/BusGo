@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Offers & Deals - BusGo</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+</head>
+<body>
+<div id="pageLoader"><div class="loader-bus">🎁</div><div class="loader-text">BusGo</div><div class="loader-dots"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div></div>
+<div id="toastContainer" class="toast-container"></div>
+<nav class="navbar navbar-expand-lg busgo-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><div class="brand-logo"><i class="fas fa-bus"></i></div><span class="brand-name">BusGo</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link-custom" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link-custom" href="buses.html">Search Buses</a></li>
+        <li class="nav-item"><a class="nav-link-custom" href="bookings.html">My Bookings</a></li>
+        <li class="nav-item"><a class="nav-link-custom active" href="offers.html">Offers</a></li>
+        <li class="nav-item"><a class="nav-link-custom" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex gap-2 align-items-center">
+        <div id="navLoginBtn"><a href="login.html" class="btn-nav-login nav-link-custom">Login</a></div>
+        <div id="navSignupBtn"><a href="signup.html" class="btn-nav-signup nav-link-custom">Sign Up</a></div>
+        <div id="navUserMenu" style="display:none"><div class="dropdown"><button class="btn-nav-login nav-link-custom dropdown-toggle" data-bs-toggle="dropdown"><i class="fas fa-user-circle me-1"></i><span id="navUserName"></span></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="profile.html">Profile</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item text-danger" href="#" data-action="logout">Logout</a></li></ul></div></div>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="page-header" style="background:linear-gradient(135deg,#ff6b35,#f59e0b)">
+  <div class="container">
+    <h1><i class="fas fa-tag me-2"></i>Offers & Deals</h1>
+    <div class="breadcrumb-custom"><a href="index.html">Home</a><i class="fas fa-chevron-right" style="font-size:10px"></i><span>Offers</span></div>
+  </div>
+</div>
+<div class="container" style="padding:48px 0 80px">
+  <!-- Banner -->
+  <div style="background:linear-gradient(135deg,#fff7ed,#ffedd5);border:2px solid #fed7aa;border-radius:16px;padding:28px 32px;margin-bottom:40px;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+    <div style="font-size:48px">🎉</div>
+    <div>
+      <h3 style="font-weight:800;color:#92400e;margin-bottom:4px">Exclusive Member Deals</h3>
+      <p style="color:#b45309;margin:0">Copy the promo code and apply during checkout to avail discount</p>
+    </div>
+  </div>
+  <div id="offersList"></div>
+</div>
+<footer class="busgo-footer"><div class="container"><div class="footer-bottom"><div>© 2024 BusGo Technologies</div></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/offer.js"></script>
+</body>
+</html>

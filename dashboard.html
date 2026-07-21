@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard - BusGo</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+</head>
+<body>
+<div id="toastContainer" class="toast-container"></div>
+<div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+<div class="dashboard-wrapper">
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-wrap">
+        <div class="sidebar-logo-icon">🚌</div>
+        <div class="sidebar-logo-text">Bus<span>Go</span></div>
+      </div>
+      <div class="sidebar-role">Admin Panel</div>
+    </div>
+
+    <div class="sidebar-group">
+      <div class="sidebar-group-label">Overview</div>
+      <div class="sidebar-nav-item">
+        <a class="sidebar-nav-link active" data-section="dashboard" href="#">
+          <i class="fas fa-tachometer-alt"></i> Dashboard
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-group">
+      <div class="sidebar-group-label">Management</div>
+      <div class="sidebar-nav-item">
+        <a class="sidebar-nav-link" data-section="users" href="#">
+          <i class="fas fa-users"></i> Users
+        </a>
+      </div>
+      <div class="sidebar-nav-item">
+        <a class="sidebar-nav-link" data-section="buses" href="#">
+          <i class="fas fa-bus"></i> Buses
+        </a>
+      </div>
+      <div class="sidebar-nav-item">
+        <a class="sidebar-nav-link" data-section="routes" href="#">
+          <i class="fas fa-route"></i> Routes
+        </a>
+      </div>
+      <div class="sidebar-nav-item">
+        <a class="sidebar-nav-link" data-section="bookings" href="#">
+          <i class="fas fa-ticket-alt"></i> Bookings
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-group">
+      <div class="sidebar-group-label">Marketing</div>
+      <div class="sidebar-nav-item">
+        <a class="sidebar-nav-link" data-section="offers" href="#">
+          <i class="fas fa-tag"></i> Offers
+        </a>
+      </div>
+      <div class="sidebar-nav-item">
+        <a class="sidebar-nav-link" data-section="reviews" href="#">
+          <i class="fas fa-star"></i> Reviews
+        </a>
+      </div>
+      <div class="sidebar-nav-item">
+        <a class="sidebar-nav-link" data-section="contacts" href="#">
+          <i class="fas fa-headset"></i> Support
+          <span class="nav-badge" id="pendingBadge">!</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="admin-profile-mini">
+        <div class="admin-avatar-mini" id="adminInitial">A</div>
+        <div style="overflow:hidden">
+          <div class="admin-name-mini" id="adminNameDisplay">Admin</div>
+          <div class="admin-email-mini" id="adminEmailDisplay">admin@busgo.com</div>
+        </div>
+      </div>
+      <button id="adminLogoutBtn" style="width:100%;margin-top:10px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#ef4444;padding:10px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;transition:all 0.3s">
+        <i class="fas fa-sign-out-alt me-2"></i>Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="admin-content-wrapper">
+    <!-- TOPBAR -->
+    <div class="admin-topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle-btn" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-action-btn" onclick="loadDashboardStats()" title="Refresh"><i class="fas fa-sync-alt"></i></button>
+        <button class="topbar-action-btn" title="Notifications">
+          <i class="fas fa-bell"></i><span class="topbar-badge">3</span>
+        </button>
+        <a href="index.html" class="topbar-action-btn" title="View Site" target="_blank"><i class="fas fa-external-link-alt"></i></a>
+      </div>
+    </div>
+
+    <!-- MAIN AREA -->
+    <div class="admin-main-area">
+
+      <!-- DASHBOARD SECTION -->
+      <div id="section-dashboard" class="dashboard-section">
+        <div class="welcome-banner">
+          <div>
+            <div class="welcome-title">Good Day, <span id="adminGreetName">Admin</span>! 👋</div>
+            <div class="welcome-sub">Here's what's happening with BusGo today.</div>
+          </div>
+          <div class="welcome-date" id="currentDate"></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card stat-blue">
+            <div class="stat-card-top">
+              <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+              <span class="stat-trend up">+12%</span>
+            </div>
+            <div class="stat-number" id="statUsers">0</div>
+            <div class="stat-label">Total Users</div>
+          </div>
+          <div class="stat-card stat-orange">
+            <div class="stat-card-top">
+              <div class="stat-icon orange"><i class="fas fa-ticket-alt"></i></div>
+              <span class="stat-trend up">+8%</span>
+            </div>
+            <div class="stat-number" id="statBookings">0</div>
+            <div class="stat-label">Total Bookings</div>
+          </div>
+          <div class="stat-card stat-green">
+            <div class="stat-card-top">
+              <div class="stat-icon green"><i class="fas fa-rupee-sign"></i></div>
+              <span class="stat-trend up">+15%</span>
+            </div>
+            <div class="stat-number" id="statRevenue">₹0</div>
+            <div class="stat-label">Total Revenue</div>
+          </div>
+          <div class="stat-card stat-purple">
+            <div class="stat-card-top">
+              <div class="stat-icon purple"><i class="fas fa-bus"></i></div>
+              <span class="stat-trend up">+3%</span>
+            </div>
+            <div class="stat-number" id="statBuses">0</div>
+            <div class="stat-label">Active Buses</div>
+          </div>
+          <div class="stat-card stat-cyan">
+            <div class="stat-card-top">
+              <div class="stat-icon cyan"><i class="fas fa-route"></i></div>
+              <span class="stat-trend up">+5%</span>
+            </div>
+            <div class="stat-number" id="statRoutes">0</div>
+            <div class="stat-label">Total Routes</div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="data-card mb-4">
+          <div class="data-card-header">
+            <div class="data-card-title">Quick Actions</div>
+          </div>
+          <div style="padding:20px 24px;display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn-primary-custom" style="padding:10px 20px;font-size:13px" onclick="openModal('addBusModal')"><i class="fas fa-plus-circle"></i> Add Bus</button>
+            <button class="btn-secondary-custom" style="padding:10px 20px;font-size:13px" onclick="openModal('addRouteModal')"><i class="fas fa-route"></i> Add Route</button>
+            <button class="btn-outline-custom" style="padding:10px 20px;font-size:13px" onclick="openModal('addOfferModal')"><i class="fas fa-tag"></i> Add Offer</button>
+            <button class="btn-outline-custom" style="padding:10px 20px;font-size:13px" onclick="showSection('bookings')"><i class="fas fa-ticket-alt"></i> View Bookings</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- USERS SECTION -->
+      <div id="section-users" class="dashboard-section" style="display:none">
+        <div class="data-card">
+          <div class="data-card-header">
+            <div><div class="data-card-title">User Management</div><div style="font-size:13px;color:var(--gray);margin-top:2px">All registered users</div></div>
+            <div class="data-card-actions">
+              <input type="text" id="usersSearch" class="table-search" placeholder="🔍 Search users..."/>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Actions</th></tr></thead>
+              <tbody id="usersTableBody"><tr><td colspan="6" class="text-center py-4">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUSES SECTION -->
+      <div id="section-buses" class="dashboard-section" style="display:none">
+        <div class="data-card">
+          <div class="data-card-header">
+            <div><div class="data-card-title">Bus Management</div></div>
+            <div class="data-card-actions">
+              <input type="text" id="busesSearch" class="table-search" placeholder="🔍 Search buses..."/>
+              <button class="btn-primary-custom" style="padding:8px 16px;font-size:13px" onclick="openModal('addBusModal')"><i class="fas fa-plus"></i> Add Bus</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Bus Name / Number</th><th>Type</th><th>Route</th><th>Departure</th><th>Seats</th><th>Fare</th><th>Actions</th></tr></thead>
+              <tbody id="busesTableBody"><tr><td colspan="8" class="text-center py-4">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROUTES SECTION -->
+      <div id="section-routes" class="dashboard-section" style="display:none">
+        <div class="data-card">
+          <div class="data-card-header">
+            <div><div class="data-card-title">Route Management</div></div>
+            <div class="data-card-actions">
+              <button class="btn-primary-custom" style="padding:8px 16px;font-size:13px" onclick="openModal('addRouteModal')"><i class="fas fa-plus"></i> Add Route</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Source</th><th>Destination</th><th>Distance</th><th>Duration</th><th>Actions</th></tr></thead>
+              <tbody id="routesTableBody"><tr><td colspan="6" class="text-center py-4">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOKINGS SECTION -->
+      <div id="section-bookings" class="dashboard-section" style="display:none">
+        <div class="data-card">
+          <div class="data-card-header">
+            <div><div class="data-card-title">Booking Management</div></div>
+            <div class="data-card-actions">
+              <input type="text" id="bookingsSearch" class="table-search" placeholder="🔍 Search bookings..."/>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Booking No.</th><th>User</th><th>Bus</th><th>Passenger</th><th>Travel Date</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody id="bookingsTableBody"><tr><td colspan="8" class="text-center py-4">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- OFFERS SECTION -->
+      <div id="section-offers" class="dashboard-section" style="display:none">
+        <div class="data-card">
+          <div class="data-card-header">
+            <div><div class="data-card-title">Offer Management</div></div>
+            <div class="data-card-actions">
+              <button class="btn-secondary-custom" style="padding:8px 16px;font-size:13px" onclick="openModal('addOfferModal')"><i class="fas fa-plus"></i> Add Offer</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Title</th><th>Code</th><th>Discount</th><th>Valid Till</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="offersTableBody"><tr><td colspan="7" class="text-center py-4">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVIEWS SECTION -->
+      <div id="section-reviews" class="dashboard-section" style="display:none">
+        <div class="data-card">
+          <div class="data-card-header"><div class="data-card-title">Review Management</div></div>
+          <div style="overflow-x:auto">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>User</th><th>Bus Name</th><th>Rating</th><th>Comment</th><th>Date</th><th>Actions</th></tr></thead>
+              <tbody id="reviewsTableBody"><tr><td colspan="7" class="text-center py-4">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACTS SECTION -->
+      <div id="section-contacts" class="dashboard-section" style="display:none">
+        <div class="data-card">
+          <div class="data-card-header"><div class="data-card-title">Support Queries</div></div>
+          <div style="overflow-x:auto">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="contactsTableBody"><tr><td colspan="8" class="text-center py-4">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end admin-main-area -->
+  </div><!-- end admin-content-wrapper -->
+</div><!-- end dashboard-wrapper -->
+
+<!-- ===== MODALS ===== -->
+
+<!-- ADD BUS MODAL -->
+<div id="addBusModal" class="modal-overlay">
+  <div class="modal-box" style="max-width:680px">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fas fa-bus text-primary me-2"></i>Add New Bus</div>
+      <button class="modal-close" onclick="closeModal('addBusModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="addBusForm">
+        <div class="row g-3">
+          <div class="col-md-6"><div class="modal-form-group"><label>Bus Name *</label><input type="text" name="busName" class="input-custom" placeholder="e.g. Royal Travels Express" required/></div></div>
+          <div class="col-md-6"><div class="modal-form-group"><label>Bus Number *</label><input type="text" name="busNumber" class="input-custom" placeholder="e.g. TN01AB1234" required/></div></div>
+          <div class="col-md-6"><div class="modal-form-group"><label>Bus Type *</label><select name="busType" class="input-custom" required><option value="">Select Type</option><option value="AC">AC Seater</option><option value="NON_AC">Non-AC Seater</option><option value="SLEEPER">Sleeper</option><option value="SEMI_SLEEPER">Semi-Sleeper</option></select></div></div>
+          <div class="col-md-6"><div class="modal-form-group"><label>Operator Name *</label><input type="text" name="operatorName" class="input-custom" placeholder="Operator name" required/></div></div>
+          <div class="col-md-6"><div class="modal-form-group"><label>Source City *</label><input type="text" name="source" class="input-custom" placeholder="From city" required/></div></div>
+          <div class="col-md-6"><div class="modal-form-group"><label>Destination City *</label><input type="text" name="destination" class="input-custom" placeholder="To city" required/></div></div>
+          <div class="col-md-4"><div class="modal-form-group"><label>Journey Date *</label><input type="date" name="journeyDate" class="input-custom" required/></div></div>
+          <div class="col-md-4"><div class="modal-form-group"><label>Departure Time *</label><input type="time" name="departureTime" class="input-custom" required/></div></div>
+          <div class="col-md-4"><div class="modal-form-group"><label>Arrival Time *</label><input type="time" name="arrivalTime" class="input-custom" required/></div></div>
+          <div class="col-md-4"><div class="modal-form-group"><label>Duration</label><input type="text" name="duration" class="input-custom" placeholder="Auto-calculated if left blank"/></div></div>
+          <div class="col-md-4"><div class="modal-form-group"><label>Total Seats *</label><input type="number" name="totalSeats" class="input-custom" placeholder="40" min="1" max="60" required/></div></div>
+          <div class="col-md-4"><div class="modal-form-group"><label>Fare (₹) *</label><input type="number" name="fare" class="input-custom" placeholder="500.00" step="0.01" required/></div></div>
+          <div class="col-md-6"><div class="modal-form-group"><label>Bus Image URL</label><input type="text" name="busImage" class="input-custom" placeholder="https://..."/></div></div>
+          <div class="col-md-12"><div class="modal-form-group"><label>Amenities (comma separated)</label><input type="text" name="amenities" class="input-custom" placeholder="WiFi, Charging Point, Water Bottle, Blanket"/></div></div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline-custom" style="padding:10px 20px;font-size:14px" onclick="closeModal('addBusModal')">Cancel</button>
+      <button class="btn-primary-custom" style="padding:10px 24px;font-size:14px" onclick="document.getElementById('addBusForm').dispatchEvent(new Event('submit'))"><i class="fas fa-plus"></i> Add Bus</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD ROUTE MODAL -->
+<div id="addRouteModal" class="modal-overlay">
+  <div class="modal-box" style="max-width:480px">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fas fa-route text-primary me-2"></i>Add New Route</div>
+      <button class="modal-close" onclick="closeModal('addRouteModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="addRouteForm">
+        <div class="modal-form-group"><label>Source City *</label><input type="text" name="sourceCity" class="input-custom" placeholder="From city" required/></div>
+        <div class="modal-form-group"><label>Destination City *</label><input type="text" name="destinationCity" class="input-custom" placeholder="To city" required/></div>
+        <div class="modal-form-group"><label>Distance (km) *</label><input type="number" name="distance" class="input-custom" placeholder="e.g. 350" step="0.1" required/></div>
+        <div class="modal-form-group"><label>Estimated Duration *</label><input type="text" name="estimatedDuration" class="input-custom" placeholder="e.g. 5h 30m" required/></div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline-custom" style="padding:10px 20px;font-size:14px" onclick="closeModal('addRouteModal')">Cancel</button>
+      <button class="btn-primary-custom" style="padding:10px 24px;font-size:14px" onclick="document.getElementById('addRouteForm').dispatchEvent(new Event('submit'))"><i class="fas fa-plus"></i> Add Route</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD OFFER MODAL -->
+<div id="addOfferModal" class="modal-overlay">
+  <div class="modal-box" style="max-width:480px">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fas fa-tag text-primary me-2"></i>Add New Offer</div>
+      <button class="modal-close" onclick="closeModal('addOfferModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="addOfferForm">
+        <div class="modal-form-group"><label>Offer Title *</label><input type="text" name="offerTitle" class="input-custom" placeholder="e.g. Summer Special Discount" required/></div>
+        <div class="modal-form-group"><label>Offer Code *</label><input type="text" name="offerCode" class="input-custom" placeholder="e.g. SAVE20" style="text-transform:uppercase" required/></div>
+        <div class="modal-form-group"><label>Discount Percentage *</label><input type="number" name="discountPercentage" class="input-custom" placeholder="e.g. 20" min="1" max="100" required/></div>
+        <div class="modal-form-group"><label>Valid Till *</label><input type="date" name="validTill" class="input-custom" required/></div>
+        <div class="modal-form-group"><label>Description</label><textarea name="description" class="input-custom" rows="2" placeholder="Optional description..."></textarea></div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline-custom" style="padding:10px 20px;font-size:14px" onclick="closeModal('addOfferModal')">Cancel</button>
+      <button class="btn-secondary-custom" style="padding:10px 24px;font-size:14px" onclick="document.getElementById('addOfferForm').dispatchEvent(new Event('submit'))"><i class="fas fa-plus"></i> Add Offer</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+// Set admin greet name from session
+document.addEventListener('DOMContentLoaded', () => {
+  const user = JSON.parse(sessionStorage.getItem('busgo_user') || '{}');
+  if (user.fullName) {
+    const greet = document.getElementById('adminGreetName');
+    if (greet) greet.textContent = user.fullName.split(' ')[0];
+  }
+  // Set offer min date
+  const validTillInput = document.querySelector('#addOfferForm input[name="validTill"]');
+  if (validTillInput) validTillInput.min = new Date().toISOString().split('T')[0];
+});
+</script>
+</body>
+</html>

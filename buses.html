@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Search Buses - BusGo</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+</head>
+<body>
+<div id="pageLoader"><div class="loader-bus">🚌</div><div class="loader-text">BusGo</div><div class="loader-dots"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div></div>
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg busgo-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><div class="brand-logo"><i class="fas fa-bus"></i></div><span class="brand-name">BusGo</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link-custom" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link-custom active" href="buses.html">Search Buses</a></li>
+        <li class="nav-item"><a class="nav-link-custom" href="bookings.html">My Bookings</a></li>
+        <li class="nav-item"><a class="nav-link-custom" href="offers.html">Offers</a></li>
+        <li class="nav-item"><a class="nav-link-custom" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex gap-2 align-items-center">
+        <button id="themeBtn" class="topbar-action-btn"><i class="fas fa-moon" id="themeIcon"></i></button>
+        <div id="navLoginBtn"><a href="login.html" class="btn-nav-login nav-link-custom">Login</a></div>
+        <div id="navSignupBtn"><a href="signup.html" class="btn-nav-signup nav-link-custom">Sign Up</a></div>
+        <div id="navUserMenu" style="display:none">
+          <div class="dropdown">
+            <button class="btn-nav-login nav-link-custom dropdown-toggle" data-bs-toggle="dropdown"><i class="fas fa-user-circle me-1"></i><span id="navUserName"></span></button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+              <li><a class="dropdown-item" href="bookings.html"><i class="fas fa-ticket-alt me-2"></i>My Bookings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="#" data-action="logout"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- SEARCH BAR -->
+<div style="background:var(--gradient-primary);padding:24px 0">
+  <div class="container">
+    <form id="busSearchForm">
+      <div class="row g-2 align-items-end">
+        <div class="col-lg-3 col-md-6">
+          <label style="color:rgba(255,255,255,0.8);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:6px">FROM</label>
+          <div style="position:relative">
+            <i class="fas fa-map-marker-alt" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--primary)"></i>
+            <input type="text" id="fromCity" class="form-control-custom" placeholder="Departure city" style="padding-left:40px"/>
+            <div id="fromSuggestions" class="suggestions-dropdown" style="position:absolute;top:100%;left:0;right:0;background:white;border:2px solid var(--border);border-radius:0 0 12px 12px;z-index:100;display:none;max-height:200px;overflow-y:auto"></div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <label style="color:rgba(255,255,255,0.8);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:6px">TO</label>
+          <div style="position:relative">
+            <i class="fas fa-map-marker" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--secondary)"></i>
+            <input type="text" id="toCity" class="form-control-custom" placeholder="Destination city" style="padding-left:40px"/>
+            <div id="toSuggestions" class="suggestions-dropdown" style="position:absolute;top:100%;left:0;right:0;background:white;border:2px solid var(--border);border-radius:0 0 12px 12px;z-index:100;display:none;max-height:200px;overflow-y:auto"></div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <label style="color:rgba(255,255,255,0.8);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:6px">DATE</label>
+          <div style="position:relative">
+            <i class="fas fa-calendar" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--primary)"></i>
+            <input type="date" id="journeyDate" class="form-control-custom" style="padding-left:40px"/>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <button type="submit" class="btn-search" style="margin:0">
+            <i class="fas fa-search"></i> Search Buses
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container" style="padding:32px 0 60px">
+  <div class="row g-4">
+    <!-- FILTER SIDEBAR -->
+    <div class="col-lg-3">
+      <div class="filter-card">
+        <div class="filter-title">
+          <span><i class="fas fa-filter me-2 text-primary"></i>Filters</span>
+          <button id="clearFiltersBtn" style="background:none;border:none;color:var(--secondary);font-size:13px;font-weight:600;cursor:pointer">Clear All</button>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-title">Bus Type</div>
+          <label class="filter-checkbox"><input type="checkbox" class="filter-type" value="AC"><label>AC Buses</label></label>
+          <label class="filter-checkbox"><input type="checkbox" class="filter-type" value="NON_AC"><label>Non-AC Buses</label></label>
+          <label class="filter-checkbox"><input type="checkbox" class="filter-type" value="SLEEPER"><label>Sleeper</label></label>
+          <label class="filter-checkbox"><input type="checkbox" class="filter-type" value="SEMI_SLEEPER"><label>Semi-Sleeper / Volvo</label></label>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-title">Price Range</div>
+          <div style="display:flex;gap:8px">
+            <div>
+              <label style="font-size:11px;color:var(--gray)">Min (₹)</label>
+              <input type="number" id="minFare" class="input-custom" placeholder="0" style="padding:8px;font-size:13px"/>
+            </div>
+            <div>
+              <label style="font-size:11px;color:var(--gray)">Max (₹)</label>
+              <input type="number" id="maxFare" class="input-custom" placeholder="5000" style="padding:8px;font-size:13px"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-title">Sort By</div>
+          <select id="sortSelect" class="input-custom" style="padding:10px;font-size:13px">
+            <option value="fare-asc">Price: Low to High</option>
+            <option value="fare-desc">Price: High to Low</option>
+            <option value="departure-asc">Departure: Early First</option>
+            <option value="departure-desc">Departure: Late First</option>
+            <option value="seats-desc">Most Seats Available</option>
+          </select>
+        </div>
+
+        <button id="applyFiltersBtn" class="btn-primary-custom w-100" style="padding:12px;font-size:14px;justify-content:center">
+          <i class="fas fa-check"></i> Apply Filters
+        </button>
+      </div>
+    </div>
+
+    <!-- BUS RESULTS -->
+    <div class="col-lg-9">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+        <div>
+          <h5 style="font-weight:700;margin:0" id="searchHeader">Available Buses</h5>
+          <div style="font-size:13px;color:var(--gray)" id="searchDate"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span id="resultCount" style="font-size:14px;color:var(--gray);font-weight:600"></span>
+          <button class="btn-outline-custom d-lg-none" style="padding:8px 14px;font-size:13px" onclick="document.querySelector('.filter-card').scrollIntoView({behavior:'smooth'})">
+            <i class="fas fa-filter"></i> Filters
+          </button>
+        </div>
+      </div>
+      <div id="busList"></div>
+      <div id="pagination"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="busgo-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <div>© 2024 BusGo Technologies Pvt. Ltd.</div>
+      <div><a href="index.html" style="color:rgba(255,255,255,0.5);text-decoration:none">Home</a> &bull; <a href="contact.html" style="color:rgba(255,255,255,0.5);text-decoration:none">Support</a></div>
+    </div>
+  </div>
+</footer>
+
+<style>
+.suggestion-item{padding:10px 16px;cursor:pointer;font-size:14px;color:var(--gray-dark);display:flex;align-items:center;gap:10px;transition:background 0.2s}
+.suggestion-item:hover{background:var(--lighter);color:var(--primary)}
+.suggestion-item i{color:var(--primary);font-size:12px}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/bus.js"></script>
+<script src="js/offer.js"></script>
+</body>
+</html>

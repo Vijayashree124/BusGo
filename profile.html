@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Profile - BusGo</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+</head>
+<body>
+<div id="pageLoader"><div class="loader-bus">👤</div><div class="loader-text">BusGo</div><div class="loader-dots"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div></div>
+<div id="toastContainer" class="toast-container"></div>
+<nav class="navbar navbar-expand-lg busgo-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><div class="brand-logo"><i class="fas fa-bus"></i></div><span class="brand-name">BusGo</span></a>
+    <div class="d-flex gap-2">
+      <div id="navUserMenu" style="display:none">
+        <div class="dropdown">
+          <button class="btn-nav-login nav-link-custom dropdown-toggle" data-bs-toggle="dropdown"><i class="fas fa-user-circle me-1"></i><span id="navUserName"></span></button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="bookings.html"><i class="fas fa-ticket-alt me-2"></i>My Bookings</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="#" data-action="logout"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+          </ul>
+        </div>
+      </div>
+      <div id="navLoginBtn"><a href="login.html" class="btn-nav-login nav-link-custom">Login</a></div>
+    </div>
+  </div>
+</nav>
+<div class="page-header">
+  <div class="container">
+    <h1><i class="fas fa-user me-2"></i>My Profile</h1>
+    <div class="breadcrumb-custom"><a href="index.html">Home</a><i class="fas fa-chevron-right" style="font-size:10px"></i><span>Profile</span></div>
+  </div>
+</div>
+<div class="container" style="padding:40px 0 80px">
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="profile-card">
+        <div class="profile-header">
+          <div class="profile-avatar" id="profileAvatar">U</div>
+          <div class="profile-name" id="profileName">Loading...</div>
+          <div class="profile-email" id="profileEmail"></div>
+          <div style="margin-top:12px"><span style="background:rgba(255,255,255,0.2);color:white;padding:4px 14px;border-radius:999px;font-size:12px;font-weight:600">✓ Verified Account</span></div>
+        </div>
+        <div class="profile-body">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <a href="bookings.html" class="btn-outline-custom" style="text-decoration:none;justify-content:center;padding:12px"><i class="fas fa-ticket-alt"></i> My Bookings</a>
+            <a href="reviews.html" class="btn-outline-custom" style="text-decoration:none;justify-content:center;padding:12px"><i class="fas fa-star"></i> My Reviews</a>
+            <button class="btn-danger-custom" style="padding:12px;width:100%" data-action="logout"><i class="fas fa-sign-out-alt me-2"></i>Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <!-- Profile Tabs -->
+      <div class="section-tabs" style="border-bottom:2px solid var(--border);margin-bottom:24px">
+        <button class="section-tab-btn active" onclick="switchTab('editProfile',this)">Edit Profile</button>
+        <button class="section-tab-btn" onclick="switchTab('changePassword',this)">Change Password</button>
+      </div>
+
+      <!-- Edit Profile -->
+      <div id="tabEditProfile">
+        <div class="form-card">
+          <h4 class="form-title">Personal Information</h4>
+          <p class="form-subtitle">Update your profile details below</p>
+          <form id="updateProfileForm">
+            <div class="row g-3">
+              <div class="col-md-12">
+                <div class="input-group-custom">
+                  <label>Full Name</label>
+                  <input type="text" id="editName" class="input-custom" placeholder="Your full name"/>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="input-group-custom">
+                  <label>Email Address</label>
+                  <input type="email" id="editEmail" class="input-custom" disabled style="opacity:0.6;cursor:not-allowed"/>
+                  <small class="text-muted">Email cannot be changed</small>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="input-group-custom">
+                  <label>Phone Number</label>
+                  <input type="tel" id="editPhone" class="input-custom" placeholder="10-digit number" maxlength="10"/>
+                </div>
+              </div>
+            </div>
+            <button type="submit" id="updateProfileBtn" class="btn-primary-custom mt-3" style="padding:12px 28px">
+              <i class="fas fa-save"></i> Save Changes
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Change Password -->
+      <div id="tabChangePassword" style="display:none">
+        <div class="form-card">
+          <h4 class="form-title">Change Password</h4>
+          <p class="form-subtitle">Ensure your account stays secure with a strong password</p>
+          <form id="changePasswordForm">
+            <div class="input-group-custom">
+              <label>Current Password</label>
+              <div style="position:relative">
+                <input type="password" id="oldPassword" class="input-custom" placeholder="Enter current password"/>
+                <i class="fas fa-eye" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gray-light);cursor:pointer" onclick="togglePasswordVisibility('oldPassword',this); this.className=this.className.includes('slash')?'fas fa-eye':'fas fa-eye-slash'; this.style.cssText='position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gray-light);cursor:pointer'"></i>
+              </div>
+            </div>
+            <div class="input-group-custom">
+              <label>New Password</label>
+              <input type="password" id="newPassword" class="input-custom" placeholder="Min 8 chars with uppercase, digit, special char"/>
+            </div>
+            <div class="input-group-custom">
+              <label>Confirm New Password</label>
+              <input type="password" id="confirmNewPassword" class="input-custom" placeholder="Repeat new password"/>
+            </div>
+            <button type="submit" class="btn-primary-custom mt-3" style="padding:12px 28px">
+              <i class="fas fa-key"></i> Update Password
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="busgo-footer"><div class="container"><div class="footer-bottom"><div>© 2024 BusGo Technologies</div></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/profile.js"></script>
+<script>
+function switchTab(tab, btn) {
+  document.querySelectorAll('.section-tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tabEditProfile').style.display = 'none';
+  document.getElementById('tabChangePassword').style.display = 'none';
+  document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).style.display = 'block';
+}
+</script>
+</body>
+</html>

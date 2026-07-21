@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book Ticket - BusGo</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+</head>
+<body>
+<div id="pageLoader"><div class="loader-bus">🎫</div><div class="loader-text">Loading...</div><div class="loader-dots"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div></div>
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg busgo-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><div class="brand-logo"><i class="fas fa-bus"></i></div><span class="brand-name">BusGo</span></a>
+    <div class="d-flex gap-2">
+      <div id="navUserMenu" style="display:none">
+        <div class="dropdown">
+          <button class="btn-nav-login nav-link-custom dropdown-toggle" data-bs-toggle="dropdown"><i class="fas fa-user-circle me-1"></i><span id="navUserName"></span></button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="bookings.html"><i class="fas fa-ticket-alt me-2"></i>My Bookings</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="#" data-action="logout"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+          </ul>
+        </div>
+      </div>
+      <div id="navLoginBtn"><a href="login.html" class="btn-nav-login nav-link-custom">Login</a></div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <h1><i class="fas fa-ticket-alt me-2"></i>Book Your Ticket</h1>
+    <div class="breadcrumb-custom">
+      <a href="index.html">Home</a><i class="fas fa-chevron-right" style="font-size:10px"></i>
+      <a href="buses.html">Buses</a><i class="fas fa-chevron-right" style="font-size:10px"></i>
+      <span>Book Ticket</span>
+    </div>
+  </div>
+</div>
+
+<div class="container" style="padding:40px 0 80px">
+  <div class="row g-4">
+    <!-- LEFT: Bus Info + Seat Map + Passenger Form -->
+    <div class="col-lg-8">
+      <!-- Bus Summary -->
+      <div class="bus-card mb-4">
+        <div style="padding:20px 24px;border-bottom:1px solid var(--border)">
+          <h5 style="font-weight:700;margin:0"><i class="fas fa-bus text-primary me-2"></i>Bus Details</h5>
+        </div>
+        <div id="busSummary" style="padding:20px 24px">
+          <div class="text-center py-4"><div class="spinner-border text-primary"></div></div>
+        </div>
+      </div>
+
+      <!-- Travel Date -->
+      <div class="bus-card mb-4">
+        <div style="padding:20px 24px;border-bottom:1px solid var(--border)">
+          <h5 style="font-weight:700;margin:0"><i class="fas fa-calendar text-primary me-2"></i>Travel Date</h5>
+        </div>
+        <div style="padding:20px 24px">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label style="font-size:13px;font-weight:600;color:var(--gray-dark);display:block;margin-bottom:6px">Select Travel Date</label>
+              <input type="date" id="travelDate" class="input-custom"/>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seat Selection -->
+      <div class="bus-card mb-4">
+        <div style="padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+          <h5 style="font-weight:700;margin:0"><i class="fas fa-chair text-primary me-2"></i>Select Your Seat</h5>
+          <span style="font-size:13px;color:var(--gray)">Click on an available seat to select</span>
+        </div>
+        <div id="seatMap" style="padding:20px 24px">
+          <div class="text-center py-4"><div class="spinner-border text-primary"></div></div>
+        </div>
+        <div style="padding:12px 24px;background:var(--lighter);border-top:1px solid var(--border)">
+          Selected Seat: <strong id="selectedSeatDisplay" style="color:var(--primary)">None</strong>
+        </div>
+      </div>
+
+      <!-- Passenger Details -->
+      <div class="bus-card mb-4">
+        <div style="padding:20px 24px;border-bottom:1px solid var(--border)">
+          <h5 style="font-weight:700;margin:0"><i class="fas fa-user text-primary me-2"></i>Passenger Details</h5>
+        </div>
+        <div style="padding:20px 24px">
+          <div class="row g-3">
+            <div class="col-md-12">
+              <label style="font-size:13px;font-weight:600;color:var(--gray-dark);display:block;margin-bottom:6px">Passenger Name *</label>
+              <input type="text" id="passengerName" class="input-custom" placeholder="Full name as on ID"/>
+            </div>
+            <div class="col-md-6">
+              <label style="font-size:13px;font-weight:600;color:var(--gray-dark);display:block;margin-bottom:6px">Age *</label>
+              <input type="number" id="passengerAge" class="input-custom" placeholder="Age" min="1" max="120"/>
+            </div>
+            <div class="col-md-6">
+              <label style="font-size:13px;font-weight:600;color:var(--gray-dark);display:block;margin-bottom:6px">Gender *</label>
+              <select id="passengerGender" class="input-custom">
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offer Code -->
+      <div class="bus-card mb-4">
+        <div style="padding:20px 24px;border-bottom:1px solid var(--border)">
+          <h5 style="font-weight:700;margin:0"><i class="fas fa-tag text-primary me-2"></i>Apply Offer Code</h5>
+        </div>
+        <div style="padding:20px 24px">
+          <div style="display:flex;gap:10px">
+            <input type="text" id="offerCodeInput" class="input-custom" placeholder="Enter promo code (e.g. SAVE20)" style="flex:1;text-transform:uppercase"/>
+            <button id="applyOfferBtn" class="btn-secondary-custom" style="padding:12px 20px;font-size:14px;white-space:nowrap">
+              Apply
+            </button>
+          </div>
+          <div style="margin-top:12px;font-size:13px;color:var(--gray)">
+            <i class="fas fa-info-circle me-1 text-primary"></i> Available codes:
+            <a href="offers.html" style="color:var(--primary);text-decoration:none">View All Offers</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Booking Summary -->
+    <div class="col-lg-4">
+      <div class="booking-summary">
+        <h5 class="summary-title"><i class="fas fa-receipt me-2 text-primary"></i>Booking Summary</h5>
+        <div class="summary-row">
+          <span class="summary-label">Selected Seat</span>
+          <span class="summary-value" id="summarySelectedSeat">Not selected</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Base Fare</span>
+          <span class="summary-value" id="summaryBaseFare">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Discount</span>
+          <span class="summary-value text-success" id="summaryDiscount">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Convenience Fee</span>
+          <span class="summary-value">₹0</span>
+        </div>
+        <div class="summary-row summary-total" style="border-top:2px solid var(--border);padding-top:16px;margin-top:8px">
+          <span class="summary-label" style="font-weight:700;color:var(--dark)">Total Amount</span>
+          <span class="summary-value" style="color:var(--primary);font-size:22px;font-family:'Poppins',sans-serif" id="summaryTotal">₹0</span>
+        </div>
+
+        <button id="proceedBtn" class="btn-primary-custom w-100 mt-4" style="padding:14px;font-size:15px;justify-content:center" disabled>
+          <i class="fas fa-check-circle"></i> Confirm Booking
+        </button>
+
+        <div style="margin-top:16px;padding:14px;background:var(--lighter);border-radius:10px;font-size:12px;color:var(--gray)">
+          <i class="fas fa-shield-alt text-success me-1"></i>
+          Your booking is secured. E-ticket will be sent to your registered email.
+        </div>
+
+        <div style="margin-top:12px">
+          <div style="font-size:13px;font-weight:600;color:var(--gray-dark);margin-bottom:8px">We Accept</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span style="background:var(--lighter);border:1px solid var(--border);padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600">UPI</span>
+            <span style="background:var(--lighter);border:1px solid var(--border);padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600">Debit Card</span>
+            <span style="background:var(--lighter);border:1px solid var(--border);padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600">Net Banking</span>
+            <span style="background:var(--lighter);border:1px solid var(--border);padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600">Wallet</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

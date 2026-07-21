@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - BusGo</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+</head>
+<body>
+<div id="pageLoader"><div class="loader-bus">🚌</div><div class="loader-text">BusGo</div><div class="loader-dots"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div></div>
+<div id="toastContainer" class="toast-container"></div>
+
+<div class="auth-container">
+  <div class="container">
+    <div class="auth-card row g-0">
+      <!-- Left Panel -->
+      <div class="col-lg-5 auth-left">
+        <div class="auth-illustration">🚌</div>
+        <h2 style="color:white;font-family:'Poppins',sans-serif;font-weight:800;font-size:28px;margin-bottom:12px">Welcome Back!</h2>
+        <p class="auth-quote">"Every journey begins with a single step — and a BusGo ticket!"</p>
+        <div class="auth-bullet"><i class="fas fa-check-circle"></i> Book tickets in under 60 seconds</div>
+        <div class="auth-bullet"><i class="fas fa-check-circle"></i> Instant e-ticket on email</div>
+        <div class="auth-bullet"><i class="fas fa-check-circle"></i> Easy cancellation & refunds</div>
+        <div class="auth-bullet"><i class="fas fa-check-circle"></i> 500+ routes across India</div>
+        <div style="margin-top:32px">
+          <a href="index.html" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:14px"><i class="fas fa-arrow-left me-2"></i>Back to Home</a>
+        </div>
+      </div>
+      <!-- Right Panel -->
+      <div class="col-lg-7 auth-right">
+        <div style="max-width:420px;margin:0 auto">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="brand-logo"><i class="fas fa-bus"></i></div>
+            <span class="brand-name">BusGo</span>
+          </div>
+          <h2 class="form-title">Sign in to your account</h2>
+          <p class="form-subtitle">Enter your credentials to access your bookings</p>
+
+          <form id="loginForm">
+            <div class="input-group-custom">
+              <label>Email Address</label>
+              <div style="position:relative">
+                <input type="email" id="loginEmail" class="input-custom" placeholder="you@example.com" autocomplete="email"/>
+                <i class="fas fa-envelope" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gray-light)"></i>
+              </div>
+              <div class="input-error" id="loginEmailError"></div>
+            </div>
+            <div class="input-group-custom">
+              <label>Password</label>
+              <div style="position:relative">
+                <input type="password" id="loginPassword" class="input-custom" placeholder="Enter your password" autocomplete="current-password"/>
+                <i class="fas fa-eye" id="loginPwIcon" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gray-light);cursor:pointer" onclick="togglePasswordVisibility('loginPassword','loginPwIcon')"></i>
+              </div>
+              <div class="input-error" id="loginPasswordError"></div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="rememberMe"/>
+                <label class="form-check-label text-muted" style="font-size:14px" for="rememberMe">Remember me</label>
+              </div>
+              <a href="#" style="font-size:14px;color:var(--primary);text-decoration:none;font-weight:600">Forgot Password?</a>
+            </div>
+            <button type="submit" id="loginBtn" class="btn-primary-custom w-100" style="padding:14px;font-size:16px;justify-content:center">
+              <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+          </form>
+
+          <div style="text-align:center;margin:24px 0;position:relative">
+            <div style="border-top:1px solid var(--border);position:absolute;top:50%;width:100%"></div>
+            <span style="background:white;padding:0 12px;color:var(--gray);font-size:13px;position:relative">or continue with</span>
+          </div>
+
+          <div class="row g-2 mb-4">
+            <div class="col-6">
+              <button class="w-100 btn btn-outline-secondary" style="padding:10px;font-size:14px;border-radius:10px" onclick="showToast('Google login coming soon','info')">
+                <i class="fab fa-google me-2 text-danger"></i>Google
+              </button>
+            </div>
+            <div class="col-6">
+              <button class="w-100 btn btn-outline-secondary" style="padding:10px;font-size:14px;border-radius:10px" onclick="showToast('Phone login coming soon','info')">
+                <i class="fas fa-phone me-2 text-primary"></i>Phone
+              </button>
+            </div>
+          </div>
+
+          <p style="text-align:center;color:var(--gray);font-size:14px">
+            Don't have an account? <a href="signup.html" style="color:var(--primary);font-weight:700;text-decoration:none">Create Account</a>
+          </p>
+          <p style="text-align:center;margin-top:8px">
+            <a href="admin-login.html" style="color:var(--gray);font-size:13px;text-decoration:none"><i class="fas fa-shield-alt me-1"></i>Admin Login</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
